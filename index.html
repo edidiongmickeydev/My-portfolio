@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mickey The Future, Repaired. </title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    /* ---------- CONFIG VARIABLES ---------- */
+    :root{
+      --bg: #0a0a0f;
+      --text: #e7eef8;
+      --muted: #b9c3d4;
+      --glass: rgba(255,255,255,0.06);
+      --glass-border: rgba(255,255,255,0.06);
+      --accent1: 0,255,255; /* cyan */
+      --accent2: 191,0,255; /* purple */
+      --accent3: 255,0,128; /* magenta */
+      --transition: 500ms cubic-bezier(.2,.9,.3,1);
+      --max-width: 1100px;
+    }
+
+    /* ---------- BASIC RESET ---------- */
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      color:var(--text);
+      background:var(--bg);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      overflow-x:hidden;
+      scroll-behavior:smooth;
+    }
+
+    /* ---------- PARTICLES CANVAS ---------- */
+    #particles {
+      position:fixed;
+      inset:0;
+      z-index:0;
+      pointer-events:none;
+      mix-blend-mode:screen;
+      opacity:0.7;
+    }
+
+    /* ---------- LAYOUT ---------- */
+    .wrap{
+      position:relative;
+      z-index:1;
+      max-width:var(--max-width);
+      margin:0 auto;
+      padding:48px 28px 120px;
+    }
+
+    header.site-hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      position:relative;
+      overflow:visible;
+    }
+
+    .hero-inner{
+      width:100%;
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:32px;
+      align-items:center;
+    }
+
+    /* central content card */
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:16px;
+      padding:28px;
+      backdrop-filter: blur(10px);
+      border:1px solid var(--glass-border);
+      box-shadow: 0 6px 30px rgba(0,0,0,0.6);
+    }
+
+    /* ---------- Neural Signature ---------- */
+    .neural{
+      font-family:'Orbitron',sans-serif;
+      letter-spacing:1px;
+      font-size:44px;
+      font-weight:700;
+      color:linear-gradient;
+      display:flex;
+      align-items:center;
+      gap:16px;
+    }
+
+    .neural .name {
+      position:relative;
+      display:inline-block;
+      -webkit-text-stroke: 0.3px rgba(255,255,255,0.06);
+    }
+
+    .scan-line{
+      position:absolute;
+      left:0; right:0; top:0; bottom:0;
+      pointer-events:none;
+      mix-blend-mode:overlay;
+      background: linear-gradient(90deg, rgba(255,255,255,0.0) 0%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.0) 100%);
+      transform:translateX(-110%);
+      animation: scan 3s linear infinite;
+      border-radius:6px;
+    }
+
+    @keyframes scan {
+      0% { transform: translateX(-110%); }
+      100% { transform: translateX(110%); }
+    }
+
+    .neural .name::after{
+      content:"";
+      position:absolute;
+      inset:-6px;
+      border-radius:8px;
+      box-shadow: 0 0 40px rgba(var(--accent1),0.12), 0 0 80px rgba(var(--accent2),0.06);
+      pointer-events:none;
+      opacity:0.85;
+    }
+
+    .tagline{
+      margin-top:8px;
+      color:var(--muted);
+      font-size:15px;
+    }
+
+    .hero-cta{
+      margin-top:20px;
+      display:flex;
+      gap:12px;
+    }
+
+    .btn{
+      padding:10px 16px;
+      border-radius:12px;
+      border:none;
+      cursor:pointer;
+      font-weight:600;
+      letter-spacing:0.2px;
+      transition: all var(--transition);
+      box-shadow: 0 6px 22px rgba(0,0,0,0.5);
+      background:linear-gradient(90deg, rgba(var(--accent1),0.12), rgba(var(--accent2),0.06));
+      color:var(--text);
+      backdrop-filter: blur(6px);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+
+    .btn.ghost{
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.06);
+      color:var(--muted);
+    }
+
+    /* ---------- Right column: photo + quick info ---------- */
+    .profile{
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+      align-items:center;
+      text-align:center;
+    }
+
+    #photo{
+      width:220px;
+      height:220px;
+      border-radius:999px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+      border:1px solid rgba(255,255,255,0.04);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+      position:relative;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+    }
+
+    #photo img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+    .roles{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+
+    .role-pill{
+      padding:6px 10px;
+      border-radius:999px;
+      background: linear-gradient(90deg, rgba(var(--accent1),0.06), rgba(var(--accent2),0.04));
+      border:1px solid rgba(255,255,255,0.03);
+      font-size:13px;
+      color:var(--muted);
+    }
+
+    /* ---------- Sections ---------- */
+    section{
+      margin-top:64px;
+    }
+
+    .section-title{
+      display:flex;
+      align-items:baseline;
+      gap:12px;
+      margin-bottom:18px;
+    }
+    .section-title h2{
+      margin:0; font-family:'Orbitron',sans-serif; letter-spacing:0.6px; font-size:18px;
+      color:var(--text);
+    }
+    .section-title p{ margin:0; color:var(--muted); font-size:13px; }
+
+    .domains{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+      gap:16px;
+    }
+    .domain-card{
+      padding:18px;
+      border-radius:12px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.017), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.03);
+      transition: transform var(--transition), box-shadow var(--transition);
+      cursor:pointer;
+      position:relative;
+      overflow:hidden;
+    }
+    .domain-card:hover{
+      transform: translateY(-8px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    }
+    .domain-icon{
+      font-size:22px;
+      margin-bottom:10px;
+    }
+    .domain-title{ font-weight:600; margin-bottom:6px; }
+    .domain-desc{ color:var(--muted); font-size:14px; }
+
+    /* ---------- Projects gallery ---------- */
+    .projects-grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
+      gap:18px;
+    }
+
+    .project{
+      height:220px;
+      border-radius:12px;
+      position:relative;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,0.04);
+      background:linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    }
+    .project .overlay{
+      position:absolute; inset:0;
+      display:flex; flex-direction:column; justify-content:flex-end;
+      padding:18px;
+      background:linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.6));
+      transition: transform var(--transition);
+      transform: translateY(40px);
+    }
+    .project:hover .overlay{ transform: translateY(0); }
+
+    .project h3{ margin:0 0 6px 0; font-family:'Orbitron',sans-serif; font-size:16px;}
+    .project p{ margin:0; color:var(--muted); font-size:13px;}
+
+    .project-actions{ margin-top:10px; display:flex; gap:8px; }
+
+    /* ---------- Contact ---------- */
+    .contact-grid{ display:grid; grid-template-columns: 1fr 380px; gap:18px; align-items:start; }
+    .contact-form input, .contact-form textarea {
+      width:100%;
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.04);
+      padding:12px;
+      border-radius:10px;
+      color:var(--text);
+      outline:none;
+      font-size:14px;
+      margin-bottom:12px;
+    }
+    .contact-form textarea{ min-height:140px; resize:vertical; }
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+}
+
+.social-btn {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 1.3rem;
+  color: #e5e5e5;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.1);
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px transparent;
+}
+
+/* hover glow inspired by your construction site footer */
+.social-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 15px var(--btn-color);
+  color: var(--btn-color);
+}
+
+/* individual brand glows */
+.whatsapp   { --btn-color: #25D366; }
+.reddit     { --btn-color: #FF4500; }
+.x          { --btn-color: #000000; }
+.instagram  { --btn-color: #E1306C; }
+.linkedin   { --btn-color: #0077b5; }
+.github     { --btn-color: #6e5494; }
+/* ---------- Mobile Responsive ---------- */
+
+/* Medium screens (tablets) */
+@media (max-width: 992px) {
+  section {
+    padding: 4rem 2rem;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  .hero p {
+    font-size: 1rem;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .social-links {
+    gap: 0.8rem;
+  }
+}
+
+/* Small screens (phones) */
+@media (max-width: 600px) {
+  .hero h1 {
+    font-size: 1.6rem;
+  }
+
+  .hero p {
+    font-size: 0.9rem;
+  }
+
+  .about {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .about img {
+    width: 130px;
+    margin-bottom: 1rem;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .social-links {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+  }
+
+  .social-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 1.1rem;
+  }
+}
+
+    /* ---------- Footer ---------- */
+    footer{
+      margin-top:48px;
+      text-align:center;
+      color:var(--muted);
+      font-size:13px;
+      padding:32px 0 120px;
+    }
+
+    /* ---------- Scroll reveal classes (initial hidden) ---------- */
+    .reveal{
+      opacity:0;
+      transform: translateY(18px);
+      transition: opacity 620ms cubic-bezier(.2,.9,.3,1), transform 620ms cubic-bezier(.2,.9,.3,1);
+      will-change: transform, opacity;
+    }
+    .reveal.in{
+      opacity:1;
+      transform: translateY(0);
+    }
+
+    /* ---------- Cursor glow ---------- */
+    .cursor-glow{
+      position:fixed;
+      pointer-events:none;
+      z-index:9999;
+      width:120px;
+      height:120px;
+      margin-left:-60px;
+      margin-top:-60px;
+      border-radius:50%;
+      background: radial-gradient(circle at 30% 30%, rgba(var(--accent1),0.12), rgba(var(--accent2),0.08) 40%, transparent 60%);
+      mix-blend-mode:screen;
+      transition: transform 180ms linear;
+      opacity:0.9;
+      transform: scale(0.8);
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width:980px){
+      .hero-inner{ grid-template-columns: 1fr; }
+      .contact-grid{ grid-template-columns: 1fr; }
+      .profile{ order:-1; }
+      #photo{ width:160px; height:160px; }
+    }
+
+    /* ---------- Small accent animation for gradient flow (JS updates var --g-angle) ---------- */
+    body::before{
+      content:"";
+      position:fixed; inset:0; z-index:-1;
+      background: radial-gradient(1200px circle at var(--gx, 20%) var(--gy, 30%), rgba(var(--accent1),0.06), transparent 12%),
+                  radial-gradient(1000px circle at var(--gx2, 90%) var(--gy2, 80%), rgba(var(--accent2),0.04), transparent 10%);
+      transition: background 300ms linear;
+      pointer-events:none;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- particles canvas -->
+  <canvas id="particles"></canvas>
+
+  <!-- custom cursor glow -->
+  <div id="cursor" class="cursor-glow" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <!-- HERO -->
+    <header class="site-hero">
+      <div class="hero-inner">
+        <div class="card reveal in" id="heroCard">
+          <div class="neural">
+            <div style="display:flex;flex-direction:column;">
+              <div style="display:flex;align-items:center;">
+                <span style="font-size:14px;color:var(--muted);margin-right:12px">Hello, I'm</span>
+                <div style="position:relative;">
+                  <div class="name" style="font-size:44px;color:transparent;background:linear-gradient(90deg, rgba(var(--accent1),1), rgba(var(--accent2),1), rgba(var(--accent3),1)); -webkit-background-clip:text; background-clip:text;">
+                    <span id="neuralText">Mickey</span>
+                    <div class="scan-line" aria-hidden="true"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="tagline">Developer • CEO of Mickey Repairs • 300-level Surveying Student</div>
+            </div>
+          </div>
+
+          <p style="margin-top:18px;color:var(--muted);line-height:1.6;">
+            Crafting digital systems and building real-world solutions. I blend clean front-end development, AI-inspired design, and practical repair/field experience to deliver results clients trust.
+          </p>
+
+          <div class="hero-cta">
+            <button class="btn" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">View My Work</button>
+            <button class="btn ghost" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact</button>
+          </div>
+        </div>
+
+        <aside class="profile reveal" style="align-self:start;">
+          <div id="photo" class="card">
+            <img alt="Mickey photo placeholder" src="dp.jpg" />
+          </div>
+
+          <div style="text-align:center">
+            <div style="font-weight:700; font-size:16px;">Mickey</div>
+            <div style="color:var(--muted); margin-top:6px; font-size:13px;">CEO Mickey Repairs</div>
+          </div>
+
+          <div class="roles">
+            <div class="role-pill">Web Dev</div>
+            <div class="role-pill">AI + Motion</div>
+            <div class="role-pill">Surveying</div>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <!-- ABOUT -->
+    <section id="about" class="card reveal">
+      <div class="section-title">
+        <h2>About</h2>
+        <p>Who I am &amp; what I build</p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 360px;gap:18px;align-items:start">
+        <div>
+          <p style="color:var(--muted);line-height:1.7;">
+            I'm Mickey a multi-disciplinary creator who moves fluidly between front-end development, product-level design, real-world repair services, and surveying. I craft immersive websites, lead Mickey Repairs with professionalism and reliability, and bring precise surveying knowledge to projects that require field accuracy and technical insight.
+          </p>
+
+          <ul style="margin-top:14px;display:grid;grid-template-columns:repeat(2, minmax(0,1fr));gap:8px;list-style:none;padding:0;">
+            <li style="color:var(--muted)">• Responsive UI & UX</li>
+            <li style="color:var(--muted)">• Interactive motion</li>
+            <li style="color:var(--muted)">• Repairs & troubleshooting</li>
+            <li style="color:var(--muted)">• Surveying fundamentals</li>
+          </ul>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div class="card" style="padding:14px;">
+            <div style="font-weight:700">Key Strengths</div>
+            <div style="color:var(--muted);margin-top:6px;font-size:13px;">Reliable, precise, creative, and client-centered. I focus on delivering outcomes that earn trust.</div>
+          </div>
+
+          <div class="card" style="padding:14px;">
+            <div style="font-weight:700">Availability</div>
+            <div style="color:var(--muted);margin-top:6px;font-size:13px;">Open for freelance contracts, repairs, and collaborations.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOMAINS -->
+    <section id="domains" class="reveal">
+      <div class="section-title">
+        <h2>Domains</h2>
+        <p>Where I add value</p>
+      </div>
+
+      <div class="domains">
+        <div class="domain-card reveal">
+          <div class="domain-icon">💻</div>
+          <div class="domain-title">Web Development</div>
+          <div class="domain-desc">Responsive websites, clean UI, interactive experiences, and deployment-ready code.</div>
+        </div>
+
+        <div class="domain-card reveal">
+          <div class="domain-icon">🔧</div>
+          <div class="domain-title">Mickey Repairs</div>
+          <div class="domain-desc">Reliable electronics repair, diagnostics, and maintenance services for devices.</div>
+        </div>
+
+        <div class="domain-card reveal">
+          <div class="domain-icon">📐</div>
+          <div class="domain-title">Surveying & Mapping</div>
+          <div class="domain-desc">Field-aware surveying basics, mapping support and accurate measurements.</div>
+        </div>
+
+        <div class="domain-card reveal">
+          <div class="domain-icon">🤖</div>
+          <div class="domain-title">AI & Motion</div>
+          <div class="domain-desc">AI-inspired visuals, generative interactions and motion design to tell stories.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="reveal">
+      <div class="section-title">
+        <h2>Projects</h2>
+        <p>Selected works previews & quick links</p>
+      </div>
+
+      <div class="projects-grid">
+        <div class="project card reveal" style="background-image:linear-gradient(135deg, rgba(var(--accent2),0.03), rgba(var(--accent3),0.03));">
+          <div class="overlay">
+            <h3>Construction Company Website</h3>
+            <p>Built a responsive site showcasing projects, services, and contact booking for clients.</p>
+            <div class="project-actions">
+              <button class="btn">Live Demo</button>
+              <button class="btn ghost">Code</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="project card reveal" style="background-image:linear-gradient(135deg, rgba(var(--accent1),0.03), rgba(var(--accent2),0.02));">
+          <div class="overlay">
+            <h3>Wildlife Website</h3>
+            <p>Interactive wildlife pages with image galleries, story sections and conservation-focused copy.</p>
+            <div class="project-actions">
+              <button class="btn">Live Demo</button>
+              <button class="btn ghost">Code</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="project card reveal" style="background-image:linear-gradient(135deg, rgba(var(--accent3),0.03), rgba(var(--accent1),0.03));">
+          <div class="overlay">
+            <h3>Football Player Cards</h3>
+            <p>Player profile UI with stats, contract info and dynamic layouts for agencies or clubs.</p>
+            <div class="project-actions">
+              <button class="btn">Live Demo</button>
+              <button class="btn ghost">Code</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="reveal">
+      <div class="section-title">
+        <h2>Contact</h2>
+        <p>Let’s build, repair, or collaborate</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="card contact-form reveal">
+          <form onsubmit="event.preventDefault(); alert('Thanks — your message is ready to be integrated with a backend.');">
+            <input type="text" placeholder="Your name" required />
+            <input type="email" placeholder="Your email" required />
+            <input type="text" placeholder="Subject" />
+            <textarea placeholder="Message"></textarea>
+            <div style="display:flex;gap:10px;justify-content:flex-end;">
+              <button class="btn" type="submit">Send Message</button>
+            </div>
+          </form>
+        </div>
+
+        <aside class="card reveal">
+          <div style="font-weight:700">General Contact</div>
+          <div style="color:var(--muted);margin-top:8px">For services (Mickey Repairs), web work, or collabs use the form or message via social links.</div>
+
+          <div class="social-links">
+  <a href="#" class="social-btn whatsapp" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+  <a href="#" class="social-btn reddit" title="Reddit"><i class="fab fa-reddit-alien"></i></a>
+  <a href="#" class="social-btn x" title="X (Twitter)"><i class="fab fa-x-twitter"></i></a>
+  <a href="#" class="social-btn instagram" title="Instagram"><i class="fab fa-instagram"></i></a>
+  <a href="#" class="social-btn linkedin" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+  <a href="#" class="social-btn github" title="GitHub"><i class="fab fa-github"></i></a>
+</div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      © 2025 Mickey — The Future, Repaired. • Built with vision & code.
+    </footer>
+
+  </div>
+
+  <!-- ---------- SCRIPTS: particles, cursor, scroll reveal, gradient flow ---------- -->
+  <script>
+    /* ---------- Utilities ---------- */
+    const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+
+    /* ---------- Particles (canvas) ---------- */
+    (function(){
+      const canvas = document.getElementById('particles');
+      const ctx = canvas.getContext('2d');
+      let w = canvas.width = innerWidth;
+      let h = canvas.height = innerHeight;
+      let particles = [];
+      const COUNT = Math.round((w*h) / 52000); // scale number by screen size
+
+      function rand(min,max){ return Math.random()*(max-min)+min; }
+
+      function make(){
+        particles = [];
+        for(let i=0;i<COUNT;i++){
+          particles.push({
+            x: Math.random()*w,
+            y: Math.random()*h,
+            r: rand(0.6,2.2),
+            vx: rand(-0.15,0.15),
+            vy: rand(-0.05,0.05),
+            hue: Math.random()*360
+          });
+        }
+   }
+
+      function onResize(){
+        w = canvas.width = innerWidth;
+        h = canvas.height = innerHeight;
+        make();
+      }
+      addEventListener('resize', onResize);
+      make();
+
+      function draw(){
+        ctx.clearRect(0,0,w,h);
+        for(const p of particles){
+          p.x += p.vx;
+          p.y += p.vy;
+          if(p.x < -10) p.x = w+10;
+          if(p.x > w+10) p.x = -10;
+          if(p.y < -10) p.y = h+10;
+          if(p.y > h+10) p.y = -10;
+
+          const g = ctx.createLinearGradient(p.x, p.y, p.x + 30, p.y + 30);
+          g.addColorStop(0, 'rgba(0,255,255,0.06)');
+          g.addColorStop(0.5, 'rgba(191,0,255,0.04)');
+          g.addColorStop(1, 'rgba(255,0,128,0.02)');
+
+          ctx.beginPath();
+          ctx.fillStyle = g;
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+          ctx.fill();
+        }
+        requestAnimationFrame(draw);
+      }
+      draw();
+    })();
+
+    /* ---------- Cursor glow ---------- */
+    (function(){
+      const cursor = document.getElementById('cursor');
+      document.addEventListener('mousemove', e => {
+        cursor.style.left = e.clientX + 'px';
+        cursor.style.top  = e.clientY + 'px';
+        // subtle scale effect when over interactive elements
+        const t = e.target.closest('button, a, .project, .domain-card, input, textarea');
+        cursor.style.transform = t ? 'scale(1.25)' : 'scale(0.8)';
+      });
+      // hide cursor glow on touch devices
+      if(('ontouchstart' in window) || navigator.maxTouchPoints){
+        cursor.style.display = 'none';
+      }
+    })();
+
+    /* ---------- Scroll gradient flow & subtle movement ---------- */
+    (function(){
+      const root = document.documentElement;
+      function updateFlow(){
+        const s = window.scrollY || window.pageYOffset;
+        const h = document.body.scrollHeight - window.innerHeight;
+        const t = h? (s/h) : 0;
+        // compute gradient focus points
+        const gx = 20 + t*60; // 20% -> 80%
+        const gy = 30 + t*40;
+        const gx2 = 90 - t*50;
+        const gy2 = 80 - t*50;
+        root.style.setProperty('--gx', gx + '%');
+        root.style.setProperty('--gy', gy + '%');
+        root.style.setProperty('--gx2', gx2 + '%');
+        root.style.setProperty('--gy2', gy2 + '%');
+      }
+      addEventListener('scroll', () => requestAnimationFrame(updateFlow));
+      updateFlow();
+    })();
+
+    /* ---------- Scroll reveal (works down + up) ---------- */
+    (function(){
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if(entry.isIntersecting){
+            entry.target.classList.add('in');
+          } else {
+  // Remove 'in' when element starts leaving view (either direction)
+  entry.target.classList.remove('in');
+}
+        });
+      }, {
+        root: null, rootMargin: '0px 0px -10% 0px', threshold: 0.12
+      });
+
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    })();
+
+    /* ---------- Tiny typing+scan effect for neural signature ---------- */
+    (function(){
+      const el = document.getElementById('neuralText');
+      const name = el.textContent.trim();
+      el.textContent = '';
+      let i=0;
+      function type(){
+        if(i <= name.length){
+          el.textContent = name.slice(0,i);
+          i++;
+          setTimeout(type, 60 + Math.random()*60);
+        } else {
+          // after typing, give a subtle pulse
+          el.animate([{filter:'brightness(1)'},{filter:'brightness(1.25)'}],{duration:1200,iterations:2});
+        }
+      }
+      // start after a short delay so it's noticeable
+      setTimeout(type, 400);
+    })();
+
+    /* ---------- Accessibility: allow keyboard focusing to show cursor hints ---------- */
+    (function(){
+      document.addEventListener('keydown', (e) => {
+        if(e.key === 'Tab') document.body.classList.add('keyboard-nav');
+      });
+    })();
+
+    /* ---------- Small performance note: reduce motion if user prefers reduced motion ---------- */
+    (function(){
+      if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+        document.querySelectorAll('.scan-line').forEach(s => s.style.display = 'none');
+        document.querySelectorAll('.cursor-glow').forEach(c => c.style.display = 'none');
+        // stop canvas animation by removing it (lightweight)
+        const c = document.getElementById('particles');
+        if(c) c.remove();
+      }
+    })();
+
+  </script>
+</body>
+</html>
